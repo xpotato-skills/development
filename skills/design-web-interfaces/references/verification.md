@@ -13,7 +13,7 @@
 
 スキルのディレクトリで Node.js 20 以降を使う（実行は任意、外部パッケージ不要）。
 
-    node --test tests/layout-probe.test.mjs
+    node --test tests/layout-probe.test.mjs tests/ui-symbols.test.mjs
 
 ローカルにChromium系ブラウザがある場合は、実行ファイルのパスを明示して合成画面を確認する。
 

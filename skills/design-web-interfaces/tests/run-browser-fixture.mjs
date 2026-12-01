@@ -8,10 +8,12 @@ const executable=process.argv[2];if(!executable)throw new Error('Pass the absolu
 const widths=[320,390,1024];
 const fixture=await readFile(new URL('fixture.html',import.meta.url));
 const probe=await readFile(new URL('../scripts/layout-probe.mjs',import.meta.url));
+const symbols=await readFile(new URL('../scripts/ui-symbols.mjs',import.meta.url));
+const symbolCases=await readFile(new URL('symbol-cases.mjs',import.meta.url));
 const shell='<!doctype html><html lang="ja"><title>回帰試験</title><body><script>'+
 '(async()=>{for(const width of '+JSON.stringify(widths)+'){let f=document.createElement("iframe");f.style.cssText="width:"+width+"px;height:680px;border:0";f.src="/fixture";const done=new Promise(ok=>f.onload=ok);document.body.append(f);await done;const doc=f.contentDocument;const proof=doc.documentElement.dataset;document.documentElement.setAttribute("data-case-"+width,proof.proof+":"+proof.width);if(proof.proof!=="passed")document.title=doc.title;f.remove();}})();</script>';
 const server=createServer((req,res)=>{
-  const route=({'/':['text/html',shell],'/fixture':['text/html',fixture],'/layout-probe.mjs':['text/javascript',probe]})[req.url];
+  const route=({'/':['text/html',shell],'/fixture':['text/html',fixture],'/layout-probe.mjs':['text/javascript',probe],'/ui-symbols.mjs':['text/javascript',symbols],'/symbol-cases.mjs':['text/javascript',symbolCases]})[req.url];
   if (!Array.isArray(route)) {res.writeHead(404);res.end();return;}
   res.writeHead(200,{'Content-Type':route[0]+'; charset=utf-8','Cache-Control':'no-store'});res.end(route[1]);
 });
@@ -28,7 +30,7 @@ try {
   if(code!==0 || results.some(([w,v])=>v!=='passed:'+w)) {
     throw Error('Fixture failure (exit '+code+', stdout length '+html.length+'): '+JSON.stringify(results)+' '+(html.match(/<title>(.*?)<\/title>/s)?.[1]||err));
   }
-  for (const [w] of results) console.log(w+' CSS px: theme swap, long value, selection/focus, undo, intentional shift and overflow OK');
+  for (const [w] of results) console.log(w+' CSS px: theme swap, long value, selection/focus, undo, intentional shift/overflow and 8 symbol defect cases OK');
 } finally {
   server.closeAllConnections();await new Promise(ok=>server.close(ok));
   // Only remove the isolated temporary directory created by this process.
