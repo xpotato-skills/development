@@ -7,6 +7,7 @@
 | スキル | 目的 | 状態 |
 | --- | --- | --- |
 | [japanese-release-notes](skills/japanese-release-notes/SKILL.md) | 利用者に変更点を伝え、配布物と導入・更新へ案内する | 収録済み |
+| [design-web-interfaces](skills/design-web-interfaces/SKILL.md) | 利用者の操作を基準に、配色に依存しない画面設計と状態変化を検証する | 収録済み |
 | `write-pr-description` | レビュアーに問題・変更・結果・検証を説明する | 追加候補・未実装 |
 | `write-commit-message` | コミットに含む一つの変更単位を記録する | 追加候補・未実装 |
 | `name-branch` | 作業目的が分かる有効なブランチ名を作る | 追加候補・未実装 |

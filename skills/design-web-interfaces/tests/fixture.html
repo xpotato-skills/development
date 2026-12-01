@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>位置比較用の合成画面</title>
+<style>
+*{box-sizing:border-box}body{--paper:#fff;--ink:#241f23;--accent:#693444;font:16px system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0;padding:12px}
+body.alternate{--paper:#12232a;--ink:#eefafa;--accent:#8ae5da}
+main{max-width:36rem;margin-inline:auto;min-inline-size:0}button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid currentColor;padding:.45em}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,18rem);gap:2px}
+.cell{height:3rem;min-width:0;font-variant-numeric:tabular-nums}.cell[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-3px}p{overflow-wrap:anywhere}.restore svg{width:1em;height:1em;vertical-align:middle}
+</style><main><h1>数字を記入</h1><div class="board"><button class="cell" aria-label="第1マス" aria-pressed="false" data-qa-anchor="first">4</button><button class="cell" aria-label="第2マス" data-qa-anchor="second">5</button><button class="cell" aria-label="第3マス" data-qa-anchor="third">6</button></div>
+<p>記入した数字：<output>4</output></p><button class="restore"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor"><path d="M7 4 2 8l5 4M3 8h7a5 5 0 0 1 0 10"/></svg> 元に戻す</button></main>
+<script type="module">
+import {captureFrame,compareFrames} from './layout-probe.mjs';
+import {verifySymbols} from './symbol-cases.mjs';
+const need=(v,m)=>{if(!v) throw Error(m)};
+try {
+  const first=document.querySelector('.cell'), out=document.querySelector('output'), original=out.textContent;
+  const before=captureFrame(document), originalColor=getComputedStyle(first).color;
+  first.onclick=()=>{first.setAttribute('aria-pressed','true');out.textContent='1234567890'.repeat(13)};
+  first.focus();first.click();document.body.classList.add('alternate');
+  const changed=compareFrames(before,captureFrame(document));
+  need(changed.ok,JSON.stringify(changed));need(document.activeElement===first&&first.getAttribute('aria-pressed')==='true','focus/selection lost');
+  need(getComputedStyle(first).color!==originalColor,'theme not applied');
+  document.querySelector('.restore').onclick=()=>{out.textContent=original;first.setAttribute('aria-pressed','false')};
+  document.querySelector('.restore').click();need(out.textContent==='4','undo failed');
+  first.style.transform='translateX(9px)';need(compareFrames(before,captureFrame(document)).findings.some(f=>f.code==='anchor-shift'&&f.id==='first'),'missed deliberate shift');first.style.transform='';
+  document.querySelector('main').style.minWidth='200vw';need(compareFrames(before,captureFrame(document)).findings.some(f=>f.code==='page-overflow'),'missed deliberate overflow');
+  verifySymbols(document);
+  document.documentElement.dataset.width=String(before.width);
+  document.documentElement.dataset.proof='passed';
+} catch(e){ document.documentElement.dataset.proof='failed';document.title=String(e); }
+</script></html>

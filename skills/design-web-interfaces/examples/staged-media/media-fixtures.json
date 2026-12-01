@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "cms-saved-draft",
+      "medium": "site-motion",
+      "audience": "CMSで記事を書いている人",
+      "question": "下書きをどこから再開するか",
+      "source": "既存CMSの『下書きの続き』と編集画面の導線に基づく。素材は架空の記事で撮り直す。",
+      "staticFallback": "下書きの続きから記事を選ぶと編集画面が開く。",
+      "motion": {
+        "autoplay": false,
+        "loop": false,
+        "pauseControl": true,
+        "reducedMotion": "poster"
+      },
+      "sharedAnchors": [
+        "左側ナビゲーション",
+        "編集画面の見出し"
+      ],
+      "frames": [
+        {
+          "name": "入口",
+          "change": "下書きの続きの位置だけ示す",
+          "holdMs": 1600
+        },
+        {
+          "name": "選択",
+          "change": "架空の記事を1件選ぶ",
+          "holdMs": 1800
+        },
+        {
+          "name": "復帰",
+          "change": "編集画面で記事名が一致していることを示す",
+          "holdMs": 2300
+        }
+      ]
+    },
+    {
+      "id": "couette-stages",
+      "medium": "lecture-figure",
+      "audience": "二重円筒のクエット流れを初めて解く人",
+      "question": "流れがあるのに角度方向の微分がなぜ消えるか",
+      "source": "説明用の合成作例。定常・同心・軸対称の例に限定。",
+      "staticFallback": "接線速度は位置の半径で変化し得るが、同じ半径の点では角度に依存しない。",
+      "sharedAnchors": [
+        "共通の円筒中心",
+        "同じ半径r",
+        "角度の違う点AとB"
+      ],
+      "frames": [
+        {
+          "name": "形状",
+          "change": "内外円筒と観測する半径rを示す"
+        },
+        {
+          "name": "比較",
+          "change": "同じ半径にある点AとBに同じ大きさの接線速度を描く（向きは異なる）"
+        },
+        {
+          "name": "式への接続",
+          "change": "同じ半径で角度だけ変えても速度成分vθは変わらないので∂vθ/∂θ=0と示す"
+        }
+      ],
+      "avoid": [
+        "AとBの速度ベクトルを同じ向きにしない",
+        "vθ=0と書かない",
+        "半径方向の微分や曲率項まで消さない"
+      ]
+    }
+  ]
+}
