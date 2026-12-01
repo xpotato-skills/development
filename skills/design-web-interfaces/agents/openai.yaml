@@ -1,0 +1,6 @@
+interface:
+  display_name: "使う場面から考える画面設計"
+  short_description: "Site・CMS・ツール・ゲームの見やすさ、操作の位置、テーマの差し替えを実操作で確認"
+  default_prompt: "$design-web-interfaces を使って、利用者が完了したい一つの操作を決め、その前後の配置と説明を検証してください。"
+policy:
+  allow_implicit_invocation: false
