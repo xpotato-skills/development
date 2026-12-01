@@ -1,0 +1,18 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>動きと段階図の作例</title><link rel="stylesheet" href="style.css"><main>
+<header><h1>動きと段階図の作例</h1><p>操作の流れは再生、式の理由は見比べる図で伝える。</p></header>
+<section aria-labelledby="motion-title"><h2 id="motion-title">CMSで下書きを再開する</h2><p>「下書きの続き」で記事を選ぶと、編集画面が開きます。</p>
+<div class="controls" hidden><button id="play" type="button">手順を再生</button><output id="stage" aria-live="polite">再生前</output></div>
+<ol id="steps" class="cards"><li><strong>下書きの続き</strong><span>CMSのホームで開く</span></li><li><strong>試作記事</strong><span>続きを書く記事を選ぶ</span></li><li><strong>試作記事を編集</strong><span>同じ記事名が表示される</span></li></ol>
+<p class="note">架空の記事を使った説明用の図です。</p></section>
+<section aria-labelledby="figure-title"><h2 id="figure-title">同心円筒：角度が変わると何が変わるか</h2><p>軸対称なら、同じ半径で接線速度の大きさは変わりません。向きは変わります。</p>
+<div class="cards" id="figures">
+<figure><svg viewBox="0 0 240 168" role="img" aria-label="二つの同心円筒と半径rにある観測円"><use href="#rings"/></svg><figcaption><strong>1　半径を固定</strong><span>破線が観測円</span></figcaption></figure>
+<figure><svg viewBox="0 0 240 168" role="img" aria-label="同じ半径のAとBに等しい長さで異なる向きの接線速度ベクトル"><use href="#rings"/><use href="#comparison"/></svg><figcaption><strong>2　角度だけを変更</strong><span>AとBで矢印の長さは同じ</span></figcaption></figure>
+<figure><svg viewBox="0 0 240 168" role="img" aria-label="AとBの円周方向に沿った角度差。円筒中心と観測半径は前の図と共通"><use href="#rings"/><use href="#comparison"/><path class="arrow" d="M105 107A32 32 0 0 0 137 75" fill="none" stroke-dasharray="3 4"/><text x="124" y="118">θ</text></svg><figcaption><strong>3　変わらない成分を式に</strong><span>同じ半径では ∂v<sub>θ</sub>/∂θ = 0</span></figcaption></figure>
+</div><p class="note">速度がゼロという意味ではありません。半径方向には変化し得ます。</p></section>
+</main>
+<svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="context-stroke"/></marker>
+<g id="rings"><circle cx="105" cy="75" r="65"/><circle cx="105" cy="75" r="21"/><circle cx="105" cy="75" r="46" stroke-dasharray="4 4"/><path d="M105 75L72.47 42.47"/><text x="70" y="65">r</text></g>
+<g id="comparison"><path class="arrow" d="M151 75v-30" marker-end="url(#tip)"/><path class="arrow" d="M105 121h30" marker-end="url(#tip)"/><circle class="dot" cx="151" cy="75" r="3"/><circle class="dot" cx="105" cy="121" r="3"/><text x="160" y="84">A</text><text x="93" y="142">B</text></g>
+</defs></svg><script type="module" src="motion.mjs"></script></html>
