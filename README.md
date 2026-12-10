@@ -7,11 +7,12 @@
 | スキル | 目的 | 状態 |
 | --- | --- | --- |
 | [japanese-release-notes](skills/japanese-release-notes/SKILL.md) | 利用者に変更点を伝え、配布物と導入・更新へ案内する | 収録済み |
+| [write-project-readme](skills/write-project-readme/SKILL.md) | 実装と配布状態を確認し、用途・始め方・結果が分かるREADMEを作成・改善・翻訳・監査する | 収録済み |
 | `write-pr-description` | レビュアーに問題・変更・結果・検証を説明する | 追加候補・未実装 |
 | `write-commit-message` | コミットに含む一つの変更単位を記録する | 追加候補・未実装 |
 | `name-branch` | 作業目的が分かる有効なブランチ名を作る | 追加候補・未実装 |
 
-リリースノート、PR説明、コミットメッセージ、ブランチ名は同じ開発カテゴリで管理し、用途ごとに独立したスキルとして選択します。同じカテゴリであることを理由に全スキルを連鎖させません。
+リリースノート、README、PR説明、コミットメッセージ、ブランチ名は同じ開発カテゴリで管理し、用途ごとに独立したスキルとして選択します。同じカテゴリであることを理由に全スキルを連鎖させません。
 
 ## 共通に守ること
 
@@ -24,6 +25,7 @@
 | 用途 | 根拠にする範囲 |
 | --- | --- |
 | リリースノート | 前回の配布版から対象版への変更、実際の配布物、互換性情報 |
+| README | 現在の実装・公開インターフェース、配布状態、動作要件、既存文書、実行した利用例 |
 | PR説明 | 固定したbase/headで定まるレビュー対象差分と、その版に対する検証記録 |
 | コミットメッセージ | 実際にコミットへ含める差分。無関係な未ステージ変更を混ぜない |
 | ブランチ名 | これから行う依頼の目的と既存の命名規則。完成差分は要求しない |
@@ -50,18 +52,41 @@ ChatGPT Sitesなど特定サービスの運用そのものが目的なら、`upd
 
 GitHub Releaseの本文を更新する場合は、対象Releaseの編集権限と依頼が必要です。このスキルは新規公開、タグ変更、配布物の差し替え、ソフトの実行を許可するものではありません。
 
+## READMEを作成・改善する
+
+[write-project-readme](skills/write-project-readme/SKILL.md)は、新しいREADMEの作成、既存READMEの改善・翻訳・監査に使います。CLI、ライブラリ、アプリ、資料集、スキル集など、リポジトリの種類に合わせて、用途・最初の行動・結果・詳細文書への入口を整理します。
+
+人が読む[READMEの書き方](skills/write-project-readme/references/writing-guide.md)には、構成の選び方、文章例、利用例の確認方法をまとめています。[調査記録](skills/write-project-readme/references/research.md)には、参考にしたOSS・既存スキル・文書作成ガイドの固定URLと、採用した考え方を記載しています。
+
+`skills/write-project-readme/`を、参照資料・配布設定・LICENSE・NOTICE・OUTPUT-PERMISSION.mdを含めて取得し、利用する環境の正式な手順で導入します。認識された名前と版を確認し、既存の同名スキルは差分を確認してから更新します。対象プロジェクトの専用手順を先に確認し、このスキルを明示的に指定します。
+
+改善の依頼例：
+
+> write-project-readme を使って、このリポジトリの実装と配布状態を確認し、READMEを改善してください。正しい既存情報を保ち、用途、始め方、最小の利用例と結果が分かる構成にしてください。
+
+監査の依頼例：
+
+> write-project-readme を使って、このREADMEを監査してください。ファイルは編集せず、記述と実装の不一致、利用開始を妨げる情報不足、修正案を根拠とともに示してください。
+
 ## リポジトリの整理
 
 旧 `xpotato-skills/japanese-release-notes-skill` をこの開発カテゴリへ改名しました。既存の `japanese-release-notes` というスキル名、`skills/japanese-release-notes` の配置と履歴を維持しています。新しい参照には `xpotato-skills/development` を使用します。
 
 ## ライセンスと表示の範囲
 
-この SKILL の配布物には **AGPL-3.0-only** を適用します。クレジットは **Xpotato.net / Xpotato1024** です。[LICENSE](LICENSE) の正式全文と [NOTICE](NOTICE) を参照してください。再配布・改変時に適用される条件と必要な表示を保持してください。第三者の権利を変更しません。
+収録スキルの配布物には **AGPL-3.0-only** を適用します。クレジットは **Xpotato.net / Xpotato1024** です。[LICENSE](LICENSE)の正式全文と、各スキルに同梱するNOTICE・出力方針を参照してください。再配布・改変時に適用される条件と必要な表示を保持してください。第三者の権利を変更しません。
 
-この SKILL 自身の作者クレジットや配布ライセンスは、SKILL が生成するリリースノートへ追加しません。利用したという理由だけで、生成物への作者帰属・AGPL 適用・クレジットを要求せず、SKILL 作者の権利を主張しません。所有するテンプレートや例文を生成文書へ組み込む場合の追加許諾は [生成物の利用方針・追加許諾](OUTPUT-PERMISSION.md) に記載しています。ユーザーや第三者の既存権利は変更しません。
+| スキル | 配布時の表示 | 生成物の利用方針・追加許諾 |
+| --- | --- | --- |
+| japanese-release-notes | [NOTICE](skills/japanese-release-notes/NOTICE) | [OUTPUT-PERMISSION.md](skills/japanese-release-notes/OUTPUT-PERMISSION.md) |
+| write-project-readme | [NOTICE](skills/write-project-readme/NOTICE) | [OUTPUT-PERMISSION.md](skills/write-project-readme/OUTPUT-PERMISSION.md) |
+
+スキル自身の作者クレジットや配布ライセンスは、生成するリリースノートやREADMEへ追加しません。利用したという理由だけで、生成物への作者帰属・AGPL適用・クレジットを要求せず、スキル作者の権利を主張しません。所有するテンプレートや例文を生成文書へ組み込む場合の追加許諾は、各スキルの出力方針に記載しています。ユーザーや第三者の既存権利は変更しません。
 
 対象ソフトウェア自身の必要な著作権・ライセンス・第三者通知は保持します。架空プロジェクトの [入力例](tests/fixtures/maple-release.json) と [出力例](examples/maple-v1.4.0.md) でこの境界を確認できます。これらは実在する製品・配布物の告知ではありません。
 
 ## 検証
 
 Python 標準ライブラリのみで、`python -m unittest discover -s tests -v` を実行できます。架空例の事実・対象プロジェクトの表示保持・SKILL クレジットの非混入・配布時の法的メタデータ保持を検証します。
+
+READMEスキルは、未公開のCLI、資料集、公開プロジェクトXDGへの適用で確認しています。[適用確認の記録](evaluations/write-project-readme/results.md)に入力、出力、実行した手順と確認範囲を記載しています。既存のunit testはリリースノート用であり、READMEの内容品質を自動判定するものではありません。

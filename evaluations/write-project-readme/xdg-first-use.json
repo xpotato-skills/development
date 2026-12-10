@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "exit_code": 0,
+  "script_sha256": "b699b399476a6e00830a207f93474f140656a15a056a02e59c3cd500514d5932",
+  "readme_sha256": "a0a1a45d901ed32cdf03f7274416d4e78f98bc22b89f753574c438e9e0c25707",
+  "readme_ja_sha256": "ac21d3d6081d6ab3460fc59994a575365a8a126a092ccd264cae29e8e47827e9",
+  "language_examples_identical": true,
+  "public_clone_revision": "1f2884afe26704c9f328152be12542501b22e931",
+  "public_clone_tree": "c29fda12fef8e7a19b9f0ef1b86ccb9a5f048ecc",
+  "python": "3.12.16",
+  "validate_status": "pass",
+  "check_command": [
+    "python3",
+    "check_add.py"
+  ],
+  "verify_status": "pass",
+  "source_unchanged": true,
+  "completion_authorized": false,
+  "current_readme_sha256": "71f296ea298defed3bbe160436afa21542ddffc464186703286376161d041dcc",
+  "current_readme_ja_sha256": "7c0d8bf207ab654b6220e18392d68dc41b0ca5fc183bd164efeeb33fa76bb7dc",
+  "post_execution_changes": "Prose clarification and documentation link label only; executable blocks identical to the successfully executed script."
+}
