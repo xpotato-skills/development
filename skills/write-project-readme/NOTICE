@@ -1,0 +1,24 @@
+write-project-readme
+Project attribution and maintenance: Xpotato.net / Xpotato1024
+Canonical source: https://github.com/xpotato-skills/development/tree/main/skills/write-project-readme
+
+This skill's original instructions, documentation, and examples are licensed
+under AGPL-3.0-only (GNU Affero General Public License version 3 only).
+Copyright remains with the respective copyright holders. This notice does not
+assign unverified ownership or relicense third-party material.
+Retain applicable copyright and license notices when conveying copies or
+modified versions, identify modifications and dates where required, and provide
+corresponding source under the applicable license terms. See LICENSE.
+
+These notices describe the skill distribution. Do not insert this skill's
+author credit or distribution license into generated README files or ordinary
+user-facing output. Preserve the target project's own required copyright,
+license, third-party notices, and source offers. See OUTPUT-PERMISSION.md for
+the output-use policy and additional permission for incorporating
+maintainer-owned example text into generated work.
+
+Upstream README examples, skills, and documentation were compared as research
+references. Their URLs and observed versions are recorded in
+references/research.md. Their source files and instructions are not bundled.
+Names identify the referenced projects and do not imply affiliation or
+endorsement. Third-party rights and conditions remain unchanged.

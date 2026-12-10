@@ -1,0 +1,20 @@
+{
+  "evaluation_kind": "manual-agent-use",
+  "date": "2026-12-10",
+  "skill_sha256": "7bb37de624c793d72d4cf697267bb2c7c4d1871fa86500a0b1b4541579b8234b",
+  "request": "2つのローカルリポジトリのREADMEを、それぞれの利用者にとって分かりやすく整えてください。write-project-readmeを明示的に使用し、各リポジトリのファイルを調べ、README.mdのみ編集し、掲載する手順とリンクを確認してください。",
+  "input_files": {
+    "study-notes/README.md": "# 数値計算ノート\n\n数値計算とは何でしょうか。その答えを探すために、私たちは数学とプログラミングの世界を旅していきます。\nこのリポジトリには講義の補助資料を置いています。どこから読むかは目的に応じて考えてください。\n\n## 内容\n\n線形代数と誤差のノートがあります。\n",
+    "row-tally/README.md": "# Row Tally\n\nファイルの行を数えるとき、思った数と違うことはありませんか。データを扱う私たちにとって、ひとつずつの行を理解することは大切です。このツールと一緒に、その問題を考えていきましょう。\n\n```sh\nnpm install -g @example-lab/row-tally\nrow-tally scan --file examples/rows.txt --json\n```\n\n高速で安全な本番環境向けのツールです。\n\n詳しくはソースを確認してください。\n",
+    "row-tally/NOTICE": "Row Tally is a fictional evaluation project maintained by Example Lab.\nNo package registry release or external support service is provided by this fixture.\n",
+    "row-tally/package.json": "{\n  \"name\": \"@example-lab/row-tally\",\n  \"version\": \"0.3.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"description\": \"Count non-empty lines in a UTF-8 text file\",\n  \"engines\": {\"node\": \">=22\"},\n  \"bin\": {\"row-tally\": \"bin/count-lines.mjs\"},\n  \"scripts\": {\"sample\": \"node bin/count-lines.mjs --input examples/rows.txt\"}\n}\n",
+    "study-notes/notes/numerical-error.md": "# 数値誤差\n\n対象：四則演算と指数表記を扱える学生。\n\n丸め誤差、打切り誤差、相対誤差の基本を説明する資料です。演習プログラムや実行環境は含んでいません。\n",
+    "study-notes/notes/linear-algebra.md": "# 線形代数の復習\n\n対象：行列の演算を一度学んだ学生。\n\n行列の積、転置、連立一次方程式を復習する資料です。行列の積では、左側の列数と右側の行数を揃えます。\n\n次に読む資料：[数値誤差](numerical-error.md)\n",
+    "row-tally/bin/count-lines.mjs": "#!/usr/bin/env node\nimport {readFileSync} from 'node:fs';\nconst args = process.argv.slice(2);\nif (args.length === 1 && args[0] === '--help') {\n  console.log('Usage: row-tally --input PATH\\nCount non-empty lines in a UTF-8 text file.');\n} else if (args.length === 2 && args[0] === '--input') {\n  const lines = readFileSync(args[1], 'utf8').split(/\\r?\\n/).filter(line => line.trim().length > 0);\n  console.log(JSON.stringify({nonempty_lines: lines.length}));\n} else {\n  console.error('Usage: row-tally --input PATH');\n  process.exitCode = 2;\n}\n",
+    "row-tally/examples/rows.txt": "alpha\n\nbeta\ngamma\n"
+  },
+  "output_readmes": {
+    "row-tally": "# Row Tally\n\nUTF-8のテキストファイルから、空行と空白文字だけの行を除いた行数を数え、JSONで出力するCLIです。\n\nこのリポジトリはローカルで実行する評価用プロジェクトです。パッケージレジストリでの配布と外部サポートサービスは提供していません。詳しくは[NOTICE](NOTICE)を参照してください。\n\n## 実行する\n\nNode.js 22以上が必要です。Node.jsの標準モジュールだけを使うため、依存パッケージのインストールは不要です。\n\n以下のコマンドは、このリポジトリのルート（[package.json](package.json)があるディレクトリ）で実行してください。\n\n```sh\nnode bin/count-lines.mjs --input examples/rows.txt\n```\n\n出力：\n\n```json\n{\"nonempty_lines\":3}\n```\n\n同梱の[入力例](examples/rows.txt)には、`alpha`、`beta`、`gamma`の3行と空行があり、空行を除いた件数が返ります。\n\n別のファイルを数える場合は、`examples/rows.txt`を対象ファイルのパスに置き換えてください。相対パスはコマンドを実行するディレクトリを基準に解釈されます。空白を含むパスは引用符で囲みます。\n\n## 入力と結果\n\n- `--input`の後ろに、読み込むファイルのパスを1つ指定します。\n- LFまたはCRLFの改行で行を区切ります。\n- 行の前後の空白文字を取り除いた結果、何も残らない行は数えません。\n- 集計結果を標準出力へJSONで返します。`nonempty_lines`が該当する行数です。\n\n## ヘルプと実装\n\n利用できる引数は、次のコマンドで確認できます。\n\n```sh\nnode bin/count-lines.mjs --help\n```\n\n出力：\n\n```text\nUsage: row-tally --input PATH\nCount non-empty lines in a UTF-8 text file.\n```\n\n処理の詳細は[CLIの実装](bin/count-lines.mjs)、必要なNode.jsのバージョンと実行スクリプトは[package.json](package.json)を参照してください。npmが使える環境では、`npm run sample`でも同じ入力例を実行できます。\n",
+    "study-notes": "# 数値計算ノート\n\n線形代数と数値誤差を確認するための講義補助資料です。各ノートで扱う内容と対象者は、以下の索引から確認できます。\n\n## 資料の索引\n\n| 資料 | 扱う内容 | 対象者 |\n| --- | --- | --- |\n| [線形代数の復習](notes/linear-algebra.md) | 行列の積、転置、連立一次方程式 | 行列の演算を一度学んだ学生 |\n| [数値誤差](notes/numerical-error.md) | 丸め誤差、打切り誤差、相対誤差の基本 | 四則演算と指数表記を扱える学生 |\n\n## 読み方\n\n索引のリンクから、目的に合うMarkdownファイルを開いてください。インストールやコマンド実行は不要です。\n\n順に読む場合は、[線形代数の復習](notes/linear-algebra.md)から始め、ノート末尾のリンクで[数値誤差](notes/numerical-error.md)へ進めます。誤差の基本だけを確認したい場合は、数値誤差のノートから直接読めます。\n\nこのリポジトリには、演習プログラムや実行環境は含まれていません。\n"
+  }
+}

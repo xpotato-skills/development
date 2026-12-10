@@ -1,0 +1,6 @@
+interface:
+  display_name: "README作成・改善"
+  short_description: "実装を確認して、利用判断と導入に必要なREADMEを作成・改善する"
+  default_prompt: "$write-project-readme を使って、このリポジトリのREADMEを実装と照合し、目的・導入・利用方法を見つけやすくしてください。"
+policy:
+  allow_implicit_invocation: false
