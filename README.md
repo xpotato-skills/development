@@ -1,6 +1,7 @@
 # Development Skills
 
-開発作業の説明・記録の品質を、実行するAIサービスにかかわらず揃えるためのスキル集です。共通の手順は `SKILL.md` と同梱資料に置き、導入方法・呼出し記法・サービスへの接続は環境別に扱います。
+初めて使う人に導入手順を示すときは [write-project-readme](skills/write-project-readme/SKILL.md) で、実装と配布先を確認し、最初の操作と結果をREADMEにまとめます。
+既存ユーザーに更新を案内するときは [japanese-release-notes](skills/japanese-release-notes/SKILL.md) で、前の版からの変更点と入手先を日本語で伝えます。
 
 ## 収録スキル
 
@@ -62,7 +63,7 @@ GitHub Releaseの本文を更新する場合は、対象Releaseの編集権限�
 
 改善の依頼例：
 
-> write-project-readme を使って、このリポジトリの実装と配布状態を確認し、READMEを改善してください。正しい既存情報を保ち、用途、始め方、最小の利用例と結果が分かる構成にしてください。
+> write-project-readme を使って、このリポジトリの実装と配布状態を確認し、READMEを改善してください。正しい既存情報を保ち、冒頭でどの作業に役立つかを具体的に伝え、最小の利用例と結果までたどれる構成にしてください。
 
 監査の依頼例：
 
