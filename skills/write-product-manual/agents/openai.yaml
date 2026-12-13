@@ -1,0 +1,4 @@
+interface:
+  display_name: "製品マニュアルを書く"
+  short_description: "操作・完了・復旧を対象版で照合"
+  default_prompt: "$write-product-manual を使って、対象版を確認し、製品マニュアルを作成・監査してください。"
