@@ -34,7 +34,7 @@
 
 ## 論文の構成・執筆・監査
 
-[write-paper-jp](skills/write-paper-jp/SKILL.md) は、日本語の実験・工学系論文、卒論・修論の原稿を作成・改稿・監査します。読者が操作場面を想像できるかを、事実や式の正しさとは別に点検します。[図表・グラフ・式と分量](skills/write-paper-jp/references/visuals-math-length.md) と [架空ケースの確認項目](evaluations/write-paper-jp/cases.md) も参照できます。発表スライドや実験の実施手順書には、このスキルを適用しません。
+[write-paper-jp](skills/write-paper-jp/SKILL.md) は、日本語の実験・工学系論文、卒論・修論の原稿を作成・改稿・監査します。対象分野の素養を持つ学部4年生以上を標準の読者とし、基本事項を繰り返さず研究固有の前提を示します。読者が場面と比較を追えるかを、事実や式の正しさとは別に点検します。[図表・グラフ・式と分量](skills/write-paper-jp/references/visuals-math-length.md) と [架空ケースの確認項目](evaluations/write-paper-jp/cases.md) も参照できます。発表スライドや実験の実施手順書には、このスキルを適用しません。
 
 導入時はスキルのディレクトリ全体を取得し、利用環境の正式な手順で追加してください。配布時は [NOTICE](skills/write-paper-jp/NOTICE) と [出力の利用方針](skills/write-paper-jp/OUTPUT-PERMISSION.md) を含めます。
 
