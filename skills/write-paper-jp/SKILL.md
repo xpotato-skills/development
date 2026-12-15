@@ -1,5 +1,5 @@
 ---
-name: write-japanese-research-paper
+name: write-paper-jp
 description: 日本語の工学・実験系の論文、卒論・修論の構成、執筆、改稿、監査に使う。実験を知らない読者が場面と比較を追える原稿を、一次資料、図表、数式、結果と照合して仕上げる。発表スライドや実験の実施手順書は対象外。
 metadata:
   version: "0.1.0"

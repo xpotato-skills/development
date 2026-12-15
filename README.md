@@ -7,7 +7,7 @@
 
 | スキル | 目的 | 状態 |
 | --- | --- | --- |
-| [write-japanese-research-paper](skills/write-japanese-research-paper/SKILL.md) | 日本語の研究論文の構成・執筆・改稿・監査と、図表・式の設計を行う | 収録済み |
+| [write-paper-jp](skills/write-paper-jp/SKILL.md) | 日本語の研究論文の構成・執筆・改稿・監査と、図表・式の設計を行う | 収録済み |
 | [japanese-release-notes](skills/japanese-release-notes/SKILL.md) | 利用者に変更点を伝え、配布物と導入・更新へ案内する | 収録済み |
 | [write-project-readme](skills/write-project-readme/SKILL.md) | 実装と配布状態を確認し、用途・始め方・結果が分かるREADMEを作成・改善・翻訳・監査する | 収録済み |
 | `write-pr-description` | レビュアーに問題・変更・結果・検証を説明する | 追加候補・未実装 |
@@ -34,9 +34,9 @@
 
 ## 論文の構成・執筆・監査
 
-[write-japanese-research-paper](skills/write-japanese-research-paper/SKILL.md) は、日本語の実験・工学系論文、卒論・修論の原稿を作成・改稿・監査します。読者が操作場面を想像できるかを、事実や式の正しさとは別に点検します。[図表・グラフ・式と分量](skills/write-japanese-research-paper/references/visuals-math-length.md) と [架空ケースの確認項目](evaluations/write-japanese-research-paper/cases.md) も参照できます。発表スライドや実験の実施手順書には、このスキルを適用しません。
+[write-paper-jp](skills/write-paper-jp/SKILL.md) は、日本語の実験・工学系論文、卒論・修論の原稿を作成・改稿・監査します。読者が操作場面を想像できるかを、事実や式の正しさとは別に点検します。[図表・グラフ・式と分量](skills/write-paper-jp/references/visuals-math-length.md) と [架空ケースの確認項目](evaluations/write-paper-jp/cases.md) も参照できます。発表スライドや実験の実施手順書には、このスキルを適用しません。
 
-導入時はスキルのディレクトリ全体を取得し、利用環境の正式な手順で追加してください。配布時は [NOTICE](skills/write-japanese-research-paper/NOTICE) と [出力の利用方針](skills/write-japanese-research-paper/OUTPUT-PERMISSION.md) を含めます。
+導入時はスキルのディレクトリ全体を取得し、利用環境の正式な手順で追加してください。配布時は [NOTICE](skills/write-paper-jp/NOTICE) と [出力の利用方針](skills/write-paper-jp/OUTPUT-PERMISSION.md) を含めます。
 
 ## AIサービスと実行環境
 
