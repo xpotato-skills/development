@@ -1,0 +1,4 @@
+interface:
+  display_name: "実験手順書を書く"
+  short_description: "測定・記録・中断再開を再現可能にする"
+  default_prompt: "$write-experiment-protocol を使って、計画・記録と照合し、実験手順書を作成・監査してください。"
