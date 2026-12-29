@@ -9,11 +9,20 @@
 | --- | --- | --- |
 | [japanese-release-notes](skills/japanese-release-notes/SKILL.md) | 利用者に変更点を伝え、配布物と導入・更新へ案内する | 収録済み |
 | [write-project-readme](skills/write-project-readme/SKILL.md) | 実装と配布状態を確認し、用途・始め方・結果が分かるREADMEを作成・改善・翻訳・監査する | 収録済み |
+| [write-product-manual](skills/write-product-manual/SKILL.md) | 利用者が操作・完了確認・復旧を迷わず進める手順を書く | 収録済み |
+| [write-experiment-protocol](skills/write-experiment-protocol/SKILL.md) | 条件、測定、記録、中断・再開を担当者が再現できる手順を書く | 収録済み |
+| [write-research-slides](skills/write-research-slides/SKILL.md) | 口頭発表で問いと証拠を結び、投影・配布の両方を確かめる | 収録済み |
 | `write-pr-description` | レビュアーに問題・変更・結果・検証を説明する | 追加候補・未実装 |
 | `write-commit-message` | コミットに含む一つの変更単位を記録する | 追加候補・未実装 |
 | `name-branch` | 作業目的が分かる有効なブランチ名を作る | 追加候補・未実装 |
 
 リリースノート、README、PR説明、コミットメッセージ、ブランチ名は同じ開発カテゴリで管理し、用途ごとに独立したスキルとして選択します。同じカテゴリであることを理由に全スキルを連鎖させません。
+
+## マニュアル・手順書・スライドを選ぶ
+
+READMEは利用するか判断して最初の一歩へ進む入口です。製品マニュアルは操作中に完了や復旧を判断するため、実験手順書は測定と記録の再現のため、研究発表スライドは初めて聞く人が問いと証拠を追うために使います。短い画面文言の依頼は、むやみに文書全体へ広げません。
+
+それぞれのディレクトリを参照資料と配布条件ごと取得します。プロジェクト専用のテンプレートと手順が先です。参照した公開資料と適用限界は各スキルに記録し、[確認用ケース](evaluations/writing-workflows/cases.md)で使い分けを点検できます。
 
 ## 共通に守ること
 
@@ -81,6 +90,9 @@ GitHub Releaseの本文を更新する場合は、対象Releaseの編集権限�
 | --- | --- | --- |
 | japanese-release-notes | [NOTICE](skills/japanese-release-notes/NOTICE) | [OUTPUT-PERMISSION.md](skills/japanese-release-notes/OUTPUT-PERMISSION.md) |
 | write-project-readme | [NOTICE](skills/write-project-readme/NOTICE) | [OUTPUT-PERMISSION.md](skills/write-project-readme/OUTPUT-PERMISSION.md) |
+| write-product-manual | [NOTICE](skills/write-product-manual/NOTICE) | [OUTPUT-PERMISSION.md](skills/write-product-manual/OUTPUT-PERMISSION.md) |
+| write-experiment-protocol | [NOTICE](skills/write-experiment-protocol/NOTICE) | [OUTPUT-PERMISSION.md](skills/write-experiment-protocol/OUTPUT-PERMISSION.md) |
+| write-research-slides | [NOTICE](skills/write-research-slides/NOTICE) | [OUTPUT-PERMISSION.md](skills/write-research-slides/OUTPUT-PERMISSION.md) |
 
 スキル自身の作者クレジットや配布ライセンスは、生成するリリースノートやREADMEへ追加しません。利用したという理由だけで、生成物への作者帰属・AGPL適用・クレジットを要求せず、スキル作者の権利を主張しません。所有するテンプレートや例文を生成文書へ組み込む場合の追加許諾は、各スキルの出力方針に記載しています。ユーザーや第三者の既存権利は変更しません。
 

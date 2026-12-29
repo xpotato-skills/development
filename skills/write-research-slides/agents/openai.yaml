@@ -1,0 +1,4 @@
+interface:
+  display_name: "研究発表スライドをつくる"
+  short_description: "問いから証拠と結論まで初見に伝える"
+  default_prompt: "$write-research-slides を使って、発表条件と研究の根拠を確認し、スライドを作成・監査してください。"
