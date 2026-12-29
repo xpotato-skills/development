@@ -1,0 +1,1 @@
+{"data":{"acceptance":"既存8件に加え、論文の配布パッケージに対する5件をすべて実行し、失敗・エラー・省略がないこと。架空の評価ケースや構造テストを、実案件での性能評価や自動選択の実証と扱わない。","goal":"公開した資料だけで論文執筆スキルの選び方、導入、参照先、配布と生成物の権利の違いを確認できること。"},"depends_on":["REQ-PROJECT"],"id":"REQ-PAPER-JP","kind":"requirement","scope":["application"],"status":"active"}
